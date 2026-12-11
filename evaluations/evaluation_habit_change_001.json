@@ -1,0 +1,17 @@
+{
+  "evaluation_id": "evaluation_habit_change_001",
+  "title": "Tiny Habit Change Evaluation",
+  "description": "Concept-understanding evaluation for tiny habit change reflection.",
+  "specialty": "Core Wellbeing",
+  "max_points": 10,
+  "sections": [
+    {"section_id": "concept_understanding", "title": "Concept Understanding", "max_points": 4, "items": [
+      {"item_id": "tiny_action", "title": "Shrinks a habit into a tiny action", "max_points": 2, "minimum_matches": 1, "scoring_keywords": ["tiny", "small", "two minute", "easy", "start", "one"]},
+      {"item_id": "cue_connection", "title": "Connects the habit to a reliable cue", "max_points": 2, "minimum_matches": 1, "scoring_keywords": ["after", "before", "when", "cue", "routine", "trigger"]}
+    ]},
+    {"section_id": "reflection_quality", "title": "Reflection Quality", "max_points": 6, "items": [
+      {"item_id": "barrier_plan", "title": "Plans for a likely barrier or friction point", "max_points": 3, "minimum_matches": 1, "scoring_keywords": ["barrier", "hard", "forget", "busy", "if", "instead", "friction"]},
+      {"item_id": "next_attempt", "title": "Names one tiny next experiment", "max_points": 3, "minimum_matches": 1, "scoring_keywords": ["today", "tomorrow", "next", "try", "practice", "repeat", "experiment"]}
+    ]}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "evaluation_id": "evaluation_thought_examination_001",
+  "title": "Thought Examination Evaluation",
+  "description": "Concept-understanding evaluation for thought examination reflection.",
+  "specialty": "Core Wellbeing",
+  "max_points": 10,
+  "sections": [
+    {"section_id": "concept_understanding", "title": "Concept Understanding", "max_points": 4, "items": [
+      {"item_id": "names_thought", "title": "Names a specific thought or worry", "max_points": 2, "minimum_matches": 1, "scoring_keywords": ["thought", "worry", "believe", "I think", "telling me", "what if", "afraid", "feel like"]},
+      {"item_id": "balanced_view", "title": "Arrives at a more balanced view", "max_points": 2, "minimum_matches": 1, "scoring_keywords": ["also true", "another way", "maybe", "balanced", "both", "more likely", "evidence", "actually"]}
+    ]},
+    {"section_id": "reflection_quality", "title": "Reflection Quality", "max_points": 6, "items": [
+      {"item_id": "examines_evidence", "title": "Examines evidence for and against the thought", "max_points": 3, "minimum_matches": 1, "scoring_keywords": ["evidence", "supports", "against", "complicates", "not always", "sometimes", "but also", "on the other hand"]},
+      {"item_id": "notices_shift", "title": "Notices a shift or chooses one tiny next experiment", "max_points": 3, "minimum_matches": 1, "scoring_keywords": ["less certain", "lighter", "shifted", "lower", "changed", "different", "feels less", "not as heavy", "try", "experiment", "next step"]}
+    ]}
+  ]
+}

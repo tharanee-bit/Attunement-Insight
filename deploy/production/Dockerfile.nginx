@@ -1,0 +1,16 @@
+FROM nginx:1.27-alpine
+
+COPY index.html admin.html styles.css config.js runtime-config.js \
+    api-client.js auth.js client-config.js client-content.js client-matchers.js \
+    app.js app-api.js app-progress.js app-progress-rendering.js app-realtime.js \
+    app-reflection-guide.js app-reflection-guide-scoring.js \
+    app-session-flow.js app-session-view.js \
+    app-summary-rendering.js app-theme.js app-voice-session.js \
+    admin.js admin-api.js admin-evidence.js \
+    /usr/share/nginx/html/
+COPY assets/fonts /usr/share/nginx/html/assets/fonts
+COPY deploy/runtime-config.production.js.example /usr/share/nginx/html/runtime-config.js
+
+RUN mkdir -p /etc/nginx/realip \
+    && find /usr/share/nginx/html -type d -exec chmod 0555 {} \; \
+    && find /usr/share/nginx/html -type f -exec chmod 0444 {} \;

@@ -1,0 +1,12 @@
+.env
+.venv/
+.local-data/
+__pycache__/
+*.pyc
+node_modules/
+test-results*/
+playwright-report/
+blob-report/
+*.tgz
+.preview-server.*.log
+session.json

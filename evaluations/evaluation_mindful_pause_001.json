@@ -1,0 +1,51 @@
+{
+  "evaluation_id": "evaluation_mindful_pause_001",
+  "title": "Mindful Pause Evaluation",
+  "description": "Concept-understanding evaluation for a mindfulness reflective journal session.",
+  "specialty": "Core Wellbeing",
+  "max_points": 10,
+  "sections": [
+    {
+      "section_id": "concept_understanding",
+      "title": "Concept Understanding",
+      "max_points": 4,
+      "items": [
+        {
+          "item_id": "defines_mindfulness",
+          "title": "Explains mindfulness in their own words",
+          "max_points": 2,
+          "minimum_matches": 1,
+          "scoring_keywords": ["present", "notice", "awareness", "curious", "nonjudgment", "judgment"]
+        },
+        {
+          "item_id": "personalizes_concept",
+          "title": "Connects mindfulness to a real personal moment, body signal, or thought",
+          "max_points": 2,
+          "minimum_matches": 1,
+          "scoring_keywords": ["today", "I noticed", "body", "thought", "feeling", "breath"]
+        }
+      ]
+    },
+    {
+      "section_id": "reflection_quality",
+      "title": "Reflection Quality",
+      "max_points": 6,
+      "items": [
+        {
+          "item_id": "identifies_barrier",
+          "title": "Identifies a barrier or unhelpful pattern",
+          "max_points": 2,
+          "minimum_matches": 1,
+          "scoring_keywords": ["busy", "rushing", "distracted", "judging", "forget", "hard"]
+        },
+        {
+          "item_id": "names_next_step",
+          "title": "Names a realistic next pause and response choice",
+          "max_points": 4,
+          "minimum_matches": 1,
+          "scoring_keywords": ["pause", "breath", "try", "next time", "minute", "morning", "before"]
+        }
+      ]
+    }
+  ]
+}

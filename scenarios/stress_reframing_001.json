@@ -1,0 +1,96 @@
+{
+  "scenario_id": "stress_reframing_001",
+  "title": "Stress Reframing",
+  "specialty": "Core Wellbeing",
+  "setting": "Reflective journal session",
+  "difficulty": "Intermediate",
+  "coach_profile": {"name": "Reflection Coach", "age": "", "gender": "", "occupation": "Reflective coaching guide"},
+  "coaching_concept": "Stress reframing",
+  "opening_statement": "Bring to mind one stressful thought from today. What is the thought, and what might be a more balanced way to look at it?",
+  "dialogue_instructions": ["Help the client notice the situation, stressful thought, feeling or body signal, and a balanced reframe.", "Validate difficulty without minimizing it.", "Ask one focused question at a time.", "Do not provide therapy, clinical labels, prescriptive advice, or crisis counseling.", "Once the client has named a stressful thought, ask: 'On a scale of one to ten, how strongly does that thought feel true right now?'", "Guide the client to check what supports the thought and what else is also true.", "After guiding the client through the evidence and toward a more balanced view, ask them to put both sides together into one honest sentence.", "Return to the scale after the reframe: 'Where does that number sit now, compared to where it started?'"],
+  "concept_details": {"concept_summary": "Reframing means looking for a balanced interpretation that is more useful and still honest.", "practice_prompt": "Move from situation to automatic thought, feeling or body signal, evidence, balanced view, and next action.", "common_barriers": ["Confusing reframing with denial", "Catastrophizing", "Overgeneralizing"]},
+  "prior_experience_notes": [],
+  "current_practices": [],
+  "avoidances": [],
+  "support_context": [],
+  "reflection_context": {},
+  "coach_notes": {},
+  "target_concept": "Stress Reframing",
+  "client_reflection_goals": ["Identify the situation and stressful thought", "Notice the feeling, body signal, or unhelpful pattern", "Check evidence and create a balanced reframe", "Name one grounded next action"],
+  "evaluation_id": "evaluation_stress_reframing_001",
+  "response_rules": [],
+  "fallback_response": "What evidence supports that thought, and what evidence suggests there may be another way to see it?",
+  "content_review": {"review_status": "approved", "blocking_issues": [], "warnings": [], "evidence_ledger": [], "bias_review": {"summary": "Approved coaching scenario for reflective practice."}, "content_attestation": {"reviewer_name": "Content Review", "attested": true, "attested_at": "2026-05-07T00:00:00-04:00", "attestation_statement": "This coaching scenario is approved for client-facing reflective practice."}, "last_reviewed_at": "2026-05-07T00:00:00-04:00"},
+  "replay_variation": {
+    "enabled": true,
+    "selection_mode": "deterministic_by_session",
+    "variants": [
+      {
+        "variation_id": "catastrophe_check",
+        "label": "Catastrophe Check",
+        "weight": 1,
+        "prebrief_note": "This run focuses on spotting when stress turns a possible problem into a certain disaster.",
+        "tone": {"affect": "grounded", "communication_style": "validating and precise"},
+        "opening_statement_override": "Bring to mind one stressful thought that jumped to the worst-case outcome. What is the thought, and what is a more balanced version?",
+        "context_overrides": {"reflection_context": {"reflection_context": "The client should validate the difficulty while separating possibility from certainty."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Balanced reframing of catastrophizing",
+          "client_reflection_goals": [
+            "Name the stressful thought",
+            "Notice the worst-case leap",
+            "Generate a balanced reframe",
+            "Choose one grounded next action"
+          ]
+        }
+      },
+      {
+        "variation_id": "evidence_balance",
+        "label": "Evidence Balance",
+        "weight": 1,
+        "prebrief_note": "This run focuses on looking at evidence for and against the stressful thought.",
+        "tone": {"affect": "thoughtful", "communication_style": "curious and structured"},
+        "opening_statement_override": "Choose one stressful thought. What evidence supports it, and what evidence suggests there may be another way to see it?",
+        "context_overrides": {"reflection_context": {"reflection_context": "The goal is a fairer thought, not forced optimism."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Evidence-based stress reframing",
+          "client_reflection_goals": [
+            "Identify the automatic thought",
+            "Name evidence that supports it",
+            "Name evidence that complicates it",
+            "Create a balanced reframe"
+          ]
+        }
+      },
+      {
+        "variation_id": "next_action",
+        "label": "Action Reframe",
+        "weight": 1,
+        "prebrief_note": "This run focuses on moving from a stressful thought to one useful next action.",
+        "tone": {"affect": "steady", "communication_style": "action-oriented and calm"},
+        "opening_statement_override": "Think of one stressful situation. What thought is making it heavier, and what next action would a more balanced thought support?",
+        "context_overrides": {"reflection_context": {"reflection_context": "A useful reframe should make one next action easier to see."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Actionable stress reframing",
+          "client_reflection_goals": [
+            "Name the stressful situation",
+            "Identify the thought that adds weight",
+            "Create a balanced thought",
+            "Choose one next action the reframe supports"
+          ]
+        }
+      }
+    ]
+  }
+}

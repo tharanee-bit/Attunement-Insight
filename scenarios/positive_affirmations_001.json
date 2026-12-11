@@ -1,0 +1,129 @@
+{
+  "scenario_id": "positive_affirmations_001",
+  "title": "Positive Affirmations",
+  "specialty": "Core Wellbeing",
+  "setting": "Reflective journal session",
+  "difficulty": "Beginner",
+  "coach_profile": {
+    "name": "Reflection Coach",
+    "age": "",
+    "gender": "",
+    "occupation": "Reflective coaching guide"
+  },
+  "coaching_concept": "Positive affirmations",
+  "opening_statement": "Think of a situation where your inner voice gets harsh. What is one supportive statement that would still feel honest enough to practice?",
+  "dialogue_instructions": [
+    "Guide the client to create believable, values-aligned affirmations.",
+    "Ask one focused question at a time.",
+    "Help the client notice the harsh thought, the feeling underneath it, and a kinder alternative that still feels true.",
+    "Avoid exaggerated positivity or pressure to ignore hard feelings.",
+    "Do not provide therapy, clinical labels, prescriptive advice, or crisis counseling."
+  ],
+  "concept_details": {
+    "concept_summary": "Positive affirmations work best when they are believable, specific, and connected to values or effort.",
+    "practice_prompt": "Help the client turn one harsh self-talk thought into a grounded supportive phrase and choose when to practice it.",
+    "common_barriers": ["Affirmations feel fake", "All-or-nothing self-talk", "Forgetting to practice"]
+  },
+  "prior_experience_notes": [],
+  "current_practices": [],
+  "avoidances": [],
+  "support_context": [],
+  "reflection_context": {},
+  "coach_notes": {},
+  "target_concept": "Positive Affirmations",
+  "client_reflection_goals": [
+    "Name one harsh self-talk thought and the situation that brings it up",
+    "Notice the feeling or value underneath the thought",
+    "Create a kinder and still-believable alternative phrase",
+    "Choose one cue for practicing it"
+  ],
+  "evaluation_id": "evaluation_positive_affirmations_001",
+  "response_rules": [
+    {
+      "keywords": ["fake", "corny", "not true"],
+      "response": "Then let's make it more believable. A strong affirmation does not have to be grand; it only has to be supportive and honest enough to repeat."
+    }
+  ],
+  "fallback_response": "What would a kinder, still-honest version of that thought sound like?",
+  "content_review": {
+    "review_status": "approved",
+    "blocking_issues": [],
+    "warnings": [],
+    "evidence_ledger": [],
+    "bias_review": {"summary": "Approved coaching scenario for reflective practice."},
+    "content_attestation": {"reviewer_name": "Content Review", "attested": true, "attested_at": "2026-05-07T00:00:00-04:00", "attestation_statement": "This coaching scenario is approved for client-facing reflective practice."},
+    "last_reviewed_at": "2026-05-07T00:00:00-04:00"
+  },
+  "replay_variation": {
+    "enabled": true,
+    "selection_mode": "deterministic_by_session",
+    "variants": [
+      {
+        "variation_id": "believable_phrase",
+        "label": "Believable Phrase",
+        "weight": 1,
+        "prebrief_note": "This run focuses on making self-support honest enough to repeat.",
+        "tone": {"affect": "warm", "communication_style": "gentle and realistic"},
+        "opening_statement_override": "Think of a situation where encouragement usually feels fake. What supportive statement would be honest enough to practice?",
+        "context_overrides": {"reflection_context": {"reflection_context": "The client should aim for believable support rather than exaggerated positivity."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Believable positive affirmations",
+          "client_reflection_goals": [
+            "Name why affirmations can feel fake",
+            "Identify one harsh self-talk thought",
+            "Create one believable supportive phrase",
+            "Choose when to practice it"
+          ]
+        }
+      },
+      {
+        "variation_id": "effort_based",
+        "label": "Effort-Based Support",
+        "weight": 1,
+        "prebrief_note": "This run focuses on affirming effort, values, or willingness instead of pretending everything is fine.",
+        "tone": {"affect": "encouraging", "communication_style": "specific and grounded"},
+        "opening_statement_override": "Choose one hard moment. What could you say that supports your effort or values without denying that it is hard?",
+        "context_overrides": {"reflection_context": {"reflection_context": "Useful affirmations can validate effort, values, or willingness."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Effort-based affirmations",
+          "client_reflection_goals": [
+            "Name the hard moment",
+            "Connect support to effort or values",
+            "Avoid forced positivity by keeping the phrase honest",
+            "Choose one phrase to practice"
+          ]
+        }
+      },
+      {
+        "variation_id": "inner_critic",
+        "label": "Inner Critic Rewrite",
+        "weight": 1,
+        "prebrief_note": "This run focuses on rewriting one harsh inner-critic line into something kind and usable.",
+        "tone": {"affect": "compassionate", "communication_style": "plain-language and supportive"},
+        "opening_statement_override": "What is one harsh inner-critic line you have heard lately, and what would a kinder, still-honest version sound like?",
+        "context_overrides": {"reflection_context": {"reflection_context": "The practice is to rewrite one harsh line without making it grand or unrealistic."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Self-supportive language",
+          "client_reflection_goals": [
+            "Identify one harsh inner-critic line",
+            "Name the feeling or value underneath it",
+            "Rewrite it in kinder plain language",
+            "Choose a cue for practicing it"
+          ]
+        }
+      }
+    ]
+  }
+}

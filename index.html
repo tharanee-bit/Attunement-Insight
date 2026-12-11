@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A.ttunement I.nsight Client</title>
+    <link rel="stylesheet" href="./styles.css?v=dark-admin-contrast-20260509" />
+  </head>
+  <body class="concept-a-page client-page">
+    <section class="auth-shell" id="authGate">
+      <div class="auth-shell-layout">
+        <aside class="auth-showcase">
+          <div class="auth-showcase-kicker">Client Experience</div>
+          <h2 class="auth-showcase-title">Build resilience through guided reflection and everyday practice.</h2>
+          <p class="auth-showcase-copy">
+            A.ttunement I.nsight helps clients strengthen emotional wellbeing, relationship skills, and
+            self-understanding through guided reflective journaling and gentle coaching prompts.
+          </p>
+          <div class="auth-showcase-grid">
+            <div class="auth-showcase-card">
+              <div class="label">Reflective Session</div>
+              <p>Stay with one concept at a time while the coach helps you connect it to real moments, relationships, and choices.</p>
+            </div>
+            <div class="auth-showcase-card">
+              <div class="label">Concept Practice</div>
+              <p>Use text or voice mode to practice mindfulness, self-support, values, reframing, habits, and relationship repair.</p>
+            </div>
+          </div>
+        </aside>
+        <div class="auth-shell-stage">
+          <div class="auth-card">
+            <div class="brand-banner brand-banner-auth">
+              <div class="brand-badge">Reflective Coaching Suite</div>
+              <div class="brand-wordmark">A.ttunement I.nsight</div>
+              <div class="brand-support">Accessible reflective practice for resilience, connection, and next-step clarity.</div>
+            </div>
+            <div class="auth-kicker">Secure Sign In</div>
+            <h1 class="auth-title">Client Portal</h1>
+            <p class="auth-copy">
+              Sign in to access guided life-coaching reflection sessions.
+            </p>
+            <form id="authLoginForm" class="auth-form">
+              <label class="label" for="authUsernameInput">Username</label>
+              <input class="field-input" id="authUsernameInput" type="text" autocomplete="username" required />
+              <label class="label" for="authPasswordInput">Password</label>
+              <input class="field-input" id="authPasswordInput" type="password" autocomplete="current-password" required />
+              <button class="primary-button" type="submit">Sign In</button>
+            </form>
+            <div class="auth-status" id="authStatus" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="card client-shell is-hidden" id="appShell">
+      <section class="shell-hero shell-hero-client">
+        <div class="page-header">
+          <div class="page-header-copy">
+            <div class="brand-banner brand-banner-shell">
+              <div class="brand-badge">Client Workspace</div>
+              <div class="brand-wordmark">A.ttunement I.nsight</div>
+              <div class="brand-support">Reflective coaching sessions, relationship practice, and progress in one place.</div>
+            </div>
+          </div>
+          <div class="page-header-actions">
+            <button class="theme-toggle-button" id="themeToggleButton" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
+            <button class="secondary-button" id="logoutButton" type="button">Logout</button>
+          </div>
+        </div>
+
+        <div class="shell-hero-grid">
+          <div class="intent-picker-panel" id="intentPickerPanel" aria-label="Choose today’s wellbeing focus">
+            <div class="intent-picker-header">
+              <div>
+                <div class="label">Today’s Focus</div>
+                <h2 class="intent-picker-title">What do you need right now?</h2>
+              </div>
+              <div class="intent-picker-header-right">
+                <div class="streak-display" id="streakDisplay" aria-live="polite"></div>
+                <div class="intent-picker-status" id="intentPickerStatus" aria-live="polite">
+                  Pick a focus to get a recommended 5-minute session.
+                </div>
+              </div>
+            </div>
+            <div class="intent-chip-grid" id="intentChipGrid"></div>
+            <div class="intent-promise" id="intentPromise">
+              Choose a focus and leave with one insight, one practice, and one tiny next action.
+            </div>
+          </div>
+          <div class="scenario-picker-panel">
+            <div class="label">Scenario Selection</div>
+            <div class="scenario-picker-row">
+              <select id="scenarioSelect" class="scenario-select" aria-label="Select coaching scenario">
+                <option value="">Loading scenarios...</option>
+              </select>
+              <div class="scenario-picker-help" id="scenarioSelectStatus">
+                Load the backend to browse available scenarios.
+              </div>
+            </div>
+            <div class="conversation-overview-grid">
+              <article class="conversation-context-card">
+                <div class="label">Coach</div>
+                <div class="value" id="coachName">Loading...</div>
+              </article>
+
+              <article class="conversation-context-card">
+                <div class="label">Concept</div>
+                <div class="value" id="coachingConcept">Loading...</div>
+              </article>
+
+              <article class="conversation-context-card conversation-context-card-wide">
+                <div class="label">Opening Prompt</div>
+                <div class="value" id="openingStatement">Loading...</div>
+              </article>
+            </div>
+          </div>
+          <aside class="shell-note-card shell-note-card-client">
+            <div class="label">Reflection Focus</div>
+            <h2 class="shell-note-title">Build resilience through inclusive, skill-based reflection.</h2>
+            <p>
+              Choose a wellbeing or relationship concept, respond to the coach’s prompts, and use feedback to strengthen
+              understanding, reflection, and next-step clarity.
+            </p>
+          </aside>
+        </div>
+
+        <div class="session-history-section">
+          <button class="session-history-toggle" id="sessionHistoryToggle" type="button" aria-expanded="false" aria-controls="sessionHistoryDrawer">
+            <span class="session-history-toggle-label">Session history</span>
+            <span class="session-history-toggle-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="session-history-drawer is-hidden" id="sessionHistoryDrawer" aria-hidden="true">
+            <div class="session-history-list" id="sessionHistoryList">
+              Loading history...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="prebriefView" class="app-view is-hidden" aria-hidden="true">
+        <section class="prebrief-shell" aria-labelledby="prebriefHeading">
+          <div class="prebrief-intro">
+            <div class="label">Pre-brief</div>
+            <h2 class="section-title prebrief-title" id="prebriefHeading" tabindex="-1">
+              Your mission starts here
+            </h2>
+            <p class="prebrief-kicker">
+              Take a moment to orient yourself before the live conversation begins.
+            </p>
+          </div>
+
+          <article class="prebrief-card" id="prebriefCard" aria-live="polite">
+            Mission details will appear here.
+          </article>
+        </section>
+      </div>
+
+      <div id="conversationView" class="app-view">
+        <div class="conversation-layout">
+          <div class="conversation-main">
+            <div class="voice-panel">
+              <div class="label">Voice Mode</div>
+              <div class="voice-panel-body">
+                <div class="voice-panel-left">
+                  <div class="voice-controls">
+                    <button class="voice-unified-button" id="voiceUnifiedButton" type="button" data-voice-state="off">
+                      Enable Voice
+                    </button>
+                    <span class="voice-status" id="voiceStatus">Voice is off.</span>
+                  </div>
+                  <div class="voice-help-text" id="voiceHelpText">
+                      Clients can keep typing, or optionally use live voice mode. Browser microphone support is best in Chrome or Edge. If coach replies cut off, try headphones or lower speaker volume.
+                  </div>
+                </div>
+                <div class="voice-session-controls">
+                  <div class="timer-container">
+                    <div class="label">Time Remaining</div>
+                    <div class="timer-ring-wrap">
+                      <svg class="timer-ring" viewBox="0 0 90 90" width="90" height="90" aria-hidden="true">
+                        <circle class="timer-ring-track" cx="45" cy="45" r="38" />
+                        <circle class="timer-ring-arc" id="timerRingArc" cx="45" cy="45" r="38" />
+                      </svg>
+                      <div
+                        class="timer-display"
+                        id="conversationTimer"
+                        aria-live="polite"
+                        aria-atomic="true"
+                      >
+                        5:00
+                      </div>
+                    </div>
+                  </div>
+                  <button class="primary-button end-conversation-button" id="endConversationButton" type="button">
+                    End Conversation
+                  </button>
+                </div>
+              </div>
+              <audio id="remoteAudio" class="voice-audio" autoplay playsinline></audio>
+            </div>
+
+            <div
+              class="milestone-banner-region"
+              id="milestoneBannerRegion"
+              aria-live="polite"
+              aria-atomic="true"
+            ></div>
+
+            <div class="transcript" id="transcript">
+              <div class="message system">
+                <div class="message-label">System</div>
+                Transcript will appear here.
+              </div>
+            </div>
+
+            <div class="bottom-controls">
+              <div class="composer">
+                <input
+                  type="text"
+                  id="messageInput"
+                  placeholder="Type your reflection to the coach"
+                  maxlength="2000"
+                />
+                <button id="sendButton">Send</button>
+              </div>
+
+              <button
+                class="guidance-drawer-toggle"
+                id="guidanceDrawerToggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="conversationSidebar"
+              >
+                See guidance
+              </button>
+
+              <article class="conversation-avatar-card is-hidden" id="coachAvatarContextCard">
+                <span class="conversation-avatar-ring" aria-hidden="true"></span>
+                <img class="conversation-avatar-image" id="coachAvatarImage" alt="" />
+              </article>
+            </div>
+          </div>
+
+            <div class="conversation-sidebar" id="conversationSidebar">
+              <div class="sidebar-panel">
+                <aside class="coach-climate-panel" id="reflectionMomentumPanel" aria-live="polite">
+                  Reflection momentum will appear here.
+                </aside>
+                <aside class="live-nudge-panel is-hidden" id="liveNudgePanel" aria-live="polite"></aside>
+                <div class="client-guide-scroll">
+                  <aside class="client-guide-box" id="reflectionGuideBox" aria-live="polite"></aside>
+                </div>
+              </div>
+            </div>
+        </div>
+
+        <div class="guidance-drawer-backdrop" id="guidanceDrawerBackdrop" aria-hidden="true"></div>
+
+        <div class="session-box">
+          <strong>Session ID:</strong> <span id="sessionId">Loading...</span><br />
+          <strong>Message Count:</strong> <span id="messageCount">0</span>
+        </div>
+      </div>
+
+      <div id="summaryView" class="app-view is-hidden" aria-hidden="true">
+        <section class="summary-stage">
+          <div class="summary-stage-header">
+            <div>
+              <div class="label">Post-Session Review</div>
+              <h2 class="section-title" id="summaryHeading" tabindex="-1">Reflection Summary</h2>
+            </div>
+            <p class="summary-stage-copy">
+              Review reflection guidance, coach feedback, and concept-understanding progress in a cleaner report-style layout.
+            </p>
+          </div>
+
+          <div class="coach-reflection-shell summary-stage-reflection" id="reflectionSummaryCard" aria-live="polite"></div>
+
+          <div class="summary-stage-grid">
+            <div class="summary-stage-main">
+              <div class="summary-hero-shell" id="summaryHero">
+                Reflection challenge will appear after the session ends.
+              </div>
+
+              <div class="score-box" id="scoreBox">
+                Reflection summary will appear after the session ends.
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="errorBox"></div>
+    </div>
+
+    <script src="./runtime-config.js"></script>
+    <script type="module" src="./app.js?v=client-polish-20260509"></script>
+  </body>
+</html>

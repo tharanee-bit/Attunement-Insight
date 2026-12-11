@@ -1,0 +1,84 @@
+{
+  "scenario_id": "repair_after_conflict_001",
+  "title": "Repair After Conflict",
+  "specialty": "Relationship Wellbeing",
+  "setting": "Reflective relationship practice",
+  "difficulty": "Intermediate",
+  "coach_profile": {
+    "name": "Reflection Coach",
+    "age": "",
+    "gender": "",
+    "occupation": "Reflective coaching guide"
+  },
+  "coaching_concept": "Repair after conflict",
+  "opening_statement": "Think of one conflict or tense moment that still feels unfinished. What would a respectful repair look like if it started with one small step?",
+  "dialogue_instructions": [
+    "Guide the client to reflect on repair as a relationship skill, not as winning, blaming, or forcing forgiveness.",
+    "Ask one focused question at a time.",
+    "Help the client name the tense moment, the story or assumption they are carrying, their part, the relationship value they want to practice, and one small repair step.",
+    "Invite a balanced view that separates accountability from over-blame.",
+    "Keep the session educational and reflective.",
+    "Do not provide therapy, clinical labels, prescriptive advice, or crisis counseling."
+  ],
+  "concept_details": {
+    "concept_summary": "Repair after conflict means taking a respectful step toward accountability, understanding, or reconnection after tension has disrupted trust.",
+    "practice_prompt": "Invite the client to notice the conflict story, separate blame from accountability, name the value they want to practice, and choose one repair action.",
+    "common_barriers": [
+      "Waiting for the other person to move first",
+      "Confusing accountability with self-blame",
+      "Trying to solve the whole conflict in one conversation"
+    ],
+    "relationship_skill": "A repair step can be small, honest, and boundaried while still supporting connection."
+  },
+  "prior_experience_notes": [],
+  "current_practices": [],
+  "avoidances": [],
+  "support_context": [],
+  "reflection_context": {
+    "life_context": "Repair can apply to family, workplace, school, friendship, or community tension when it is safe and appropriate to reconnect."
+  },
+  "coach_notes": {
+    "boundary": "Do not pressure reconciliation. Encourage safety, consent, and boundaries when repair is not appropriate."
+  },
+  "target_concept": "Repair After Conflict",
+  "client_reflection_goals": [
+    "Explain repair after conflict in their own words",
+    "Name one relationship value they want to practice",
+    "Check the story or assumption they are carrying about the conflict",
+    "Identify their part without over-blaming themselves",
+    "Choose one respectful repair step"
+  ],
+  "evaluation_id": "evaluation_repair_after_conflict_001",
+  "response_rules": [
+    {
+      "keywords": ["not safe", "unsafe", "afraid", "danger"],
+      "response": "If repair is not safe, the next step is not reconnection. Focus on support, boundaries, and immediate safety instead of continuing this coaching exercise."
+    },
+    {
+      "keywords": ["apologize", "sorry", "my part"],
+      "response": "A grounded repair can name your part without taking responsibility for everything: \"I want to acknowledge the part I played and try a better next step.\""
+    }
+  ],
+  "fallback_response": "Let's keep it small and respectful. What is one part you can own, and one boundary or value you want to protect?",
+  "content_review": {
+    "review_status": "approved",
+    "blocking_issues": [],
+    "warnings": [],
+    "evidence_ledger": [],
+    "bias_review": {
+      "summary": "Approved coaching scenario for reflective relationship skill practice."
+    },
+    "content_attestation": {
+      "reviewer_name": "Content Review",
+      "attested": true,
+      "attested_at": "2026-05-08T00:00:00-04:00",
+      "attestation_statement": "This coaching scenario is approved for client-facing reflective practice."
+    },
+    "last_reviewed_at": "2026-05-08T00:00:00-04:00"
+  },
+  "replay_variation": {
+    "enabled": false,
+    "selection_mode": "deterministic_by_session",
+    "variants": []
+  }
+}

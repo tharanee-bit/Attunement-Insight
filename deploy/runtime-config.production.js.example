@@ -1,0 +1,6 @@
+// Replace app.example.com and admin.example.com with your deployed hostnames.
+window.ATTUNEMENT_INSIGHT_CONFIG = {
+  apiBase: '',
+  learnerAppPath: 'https://app.example.com/',
+  adminAppPath: 'https://admin.example.com/'
+};

@@ -1,0 +1,119 @@
+{
+  "scenario_id": "thought_examination_001",
+  "title": "Untangle a Worry",
+  "specialty": "Core Wellbeing",
+  "setting": "Reflective journal session",
+  "difficulty": "Intermediate",
+  "coach_profile": {"name": "Reflection Coach", "age": "", "gender": "", "occupation": "Reflective coaching guide"},
+  "coaching_concept": "Thought examination",
+  "opening_statement": "Bring to mind one thought or worry that has been weighing on you lately. What is the thought, and how strongly does it feel true right now — on a scale of one to ten?",
+  "dialogue_instructions": [
+    "Ask the client to describe a specific situation, not a general problem — one real recent moment.",
+    "Ask: 'What was going through your mind in that moment?'",
+    "Ask them to rate how strongly that thought feels true right now, on a scale of one to ten.",
+    "Guide them to look at what supports the thought — what evidence or experience makes it feel real.",
+    "Guide them to look for what complicates or contradicts the thought — what else is also true.",
+    "Ask them to put both sides together in one honest sentence that holds what they found.",
+    "Return to the scale: 'Where does that number sit now, compared to before?'",
+    "When there is enough clarity, help them choose one tiny next action or experiment that fits the balanced view.",
+    "Ask one focused question at a time. Let the client set the pace.",
+    "Do not provide therapy, clinical labels, prescriptive advice, or crisis counseling."
+  ],
+  "concept_details": {
+    "concept_summary": "Sometimes one thought carries more weight than it deserves. Slowing down to look at it — what it is saying, how strong it feels, what the evidence actually shows — can loosen its grip.",
+    "practice_prompt": "Move from a strong thought to the evidence for and against it, then to a more balanced view, a re-rated feeling, and one tiny next action or experiment.",
+    "common_barriers": ["Treating the thought as obvious fact", "Looking for evidence only on one side", "Expecting the feeling to disappear entirely"]
+  },
+  "prior_experience_notes": [],
+  "current_practices": [],
+  "avoidances": [],
+  "support_context": [],
+  "reflection_context": {},
+  "coach_notes": {},
+  "target_concept": "Thought Examination",
+  "client_reflection_goals": [
+    "Describe a specific recent situation",
+    "Name the thought that came with it",
+    "Rate how strongly the thought feels true",
+    "Find what supports and what complicates the thought",
+    "Put together a more balanced view",
+    "Notice whether the feeling shifts",
+    "Choose one tiny next action or experiment"
+  ],
+  "evaluation_id": "evaluation_thought_examination_001",
+  "response_rules": [],
+  "fallback_response": "What evidence supports that thought, and what else might also be true about the situation?",
+  "content_review": {"review_status": "approved", "blocking_issues": [], "warnings": [], "evidence_ledger": [], "bias_review": {"summary": "Approved coaching scenario for reflective practice."}, "content_attestation": {"reviewer_name": "Content Review", "attested": true, "attested_at": "2026-05-11T00:00:00-04:00", "attestation_statement": "This coaching scenario is approved for client-facing reflective practice."}, "last_reviewed_at": "2026-05-11T00:00:00-04:00"},
+  "replay_variation": {
+    "enabled": true,
+    "selection_mode": "deterministic_by_session",
+    "variants": [
+      {
+        "variation_id": "examine_a_thought",
+        "label": "Examine a Thought",
+        "weight": 1,
+        "prebrief_note": "This run focuses on looking closely at one recurring thought and checking whether it holds up.",
+        "tone": {"affect": "curious", "communication_style": "open and unhurried"},
+        "opening_statement_override": "Think of one thought that keeps coming back. What is it saying, and how true does it feel right now — from one to ten?",
+        "context_overrides": {"reflection_context": {"reflection_context": "The goal is to examine the thought with curiosity, not to make it disappear."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Recurring thought examination",
+          "client_reflection_goals": [
+            "Name a recurring thought",
+            "Rate its felt truth",
+            "Find evidence for and against",
+            "Form a balanced view, re-rate, and choose one tiny experiment"
+          ]
+        }
+      },
+      {
+        "variation_id": "test_a_fear",
+        "label": "Test a Fear",
+        "weight": 1,
+        "prebrief_note": "This run focuses on testing whether a specific fear holds up when you look at the evidence.",
+        "tone": {"affect": "grounded", "communication_style": "steady and precise"},
+        "opening_statement_override": "Think of one fear or worry that feels very certain right now. What is it predicting, and how likely does that actually feel — from one to ten?",
+        "context_overrides": {"reflection_context": {"reflection_context": "A fear is a prediction. The useful move is checking that prediction against what is actually known."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Fear testing",
+          "client_reflection_goals": [
+            "Name the fear and what it predicts",
+            "Rate how certain the prediction feels",
+            "Examine the evidence for and against the prediction",
+            "Arrive at a more realistic picture, re-rate, and choose one tiny experiment"
+          ]
+        }
+      },
+      {
+        "variation_id": "find_the_thought",
+        "label": "Find the Thought",
+        "weight": 1,
+        "prebrief_note": "This run starts from a strong feeling and works backward to find the thought behind it.",
+        "tone": {"affect": "warm", "communication_style": "patient and exploratory"},
+        "opening_statement_override": "Think of a recent moment when you felt a strong emotion — heavy, anxious, stuck, or flat. What do you think your mind was telling you in that moment?",
+        "context_overrides": {"reflection_context": {"reflection_context": "Feelings often follow thoughts. Finding the thought behind the feeling is the first step to examining it."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Feeling-to-thought identification",
+          "client_reflection_goals": [
+            "Name the strong feeling and when it happened",
+            "Identify the thought behind the feeling",
+            "Rate how strongly the thought feels true",
+            "Examine it, form a more balanced view, and choose one tiny next action"
+          ]
+        }
+      }
+    ]
+  }
+}

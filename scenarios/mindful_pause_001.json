@@ -1,0 +1,148 @@
+{
+  "scenario_id": "mindful_pause_001",
+  "title": "Mindful Pause",
+  "specialty": "Core Wellbeing",
+  "setting": "Reflective journal session",
+  "difficulty": "Beginner",
+  "coach_profile": {
+    "name": "Reflection Coach",
+    "age": "",
+    "gender": "",
+    "occupation": "Reflective coaching guide"
+  },
+  "coaching_concept": "Mindfulness",
+  "opening_statement": "Let's begin with one ordinary moment from today. What did you notice in your body, thoughts, or surroundings when you slowed down, even briefly?",
+  "dialogue_instructions": [
+    "You are the life coach guiding a reflective journaling session.",
+    "Ask one focused question at a time.",
+    "Teach briefly only when it helps the client understand mindfulness.",
+    "Encourage concrete, personal reflection instead of abstract answers.",
+    "Help the client name the situation, body signal, thought or feeling, pause, and response choice.",
+    "Treat noticing as a skillful first step; do not pressure the client to clear their mind or fix the feeling.",
+    "Do not provide therapy, clinical labels, prescriptive advice, or crisis counseling."
+  ],
+  "concept_details": {
+    "concept_summary": "Mindfulness is noticing present-moment experience with curiosity and less judgment.",
+    "practice_prompt": "Invite the client to identify the situation, sensations, thoughts, emotions, and one small pause they can repeat before choosing a response.",
+    "common_barriers": [
+      "Feeling too busy",
+      "Trying to clear the mind completely",
+      "Judging the practice as good or bad"
+    ]
+  },
+  "prior_experience_notes": [],
+  "current_practices": [],
+  "avoidances": [],
+  "support_context": [],
+  "reflection_context": {
+    "reflection_context": "Everyday stress, distraction, or rushing can be used as practice material."
+  },
+  "coach_notes": {},
+  "target_concept": "Mindfulness",
+  "client_reflection_goals": [
+    "Describe mindfulness in their own words",
+    "Name one situation, body signal, thought, or feeling they noticed",
+    "Connect the practice to a real moment from daily life",
+    "Name one realistic pause and response choice they can try next"
+  ],
+  "evaluation_id": "evaluation_mindful_pause_001",
+  "response_rules": [
+    {
+      "keywords": ["what is mindfulness", "define", "meaning"],
+      "response": "Mindfulness is the practice of noticing what is happening right now with curiosity, instead of rushing to fix it or judge it."
+    },
+    {
+      "keywords": ["can't clear my mind", "clear my mind", "thoughts keep coming"],
+      "response": "That is normal. Mindfulness is not about having no thoughts; it is about noticing thoughts and gently returning to what is here."
+    }
+  ],
+  "fallback_response": "Let's stay with your real experience for a moment. What is one thing you noticed in your body, thoughts, or environment?",
+  "content_review": {
+    "review_status": "approved",
+    "blocking_issues": [],
+    "warnings": [],
+    "evidence_ledger": [],
+    "bias_review": {
+      "summary": "Approved coaching scenario for reflective practice."
+    },
+    "content_attestation": {
+      "reviewer_name": "Content Review",
+      "attested": true,
+      "attested_at": "2026-05-07T00:00:00-04:00",
+      "attestation_statement": "This coaching scenario is approved for client-facing reflective practice."
+    },
+    "last_reviewed_at": "2026-05-07T00:00:00-04:00"
+  },
+  "replay_variation": {
+    "enabled": true,
+    "selection_mode": "deterministic_by_session",
+    "variants": [
+      {
+        "variation_id": "body_cue",
+        "label": "Body Cue",
+        "weight": 1,
+        "prebrief_note": "This run focuses on noticing a body cue before reacting.",
+        "tone": {"affect": "steady", "communication_style": "gentle and concrete"},
+        "opening_statement_override": "Think of one moment today when your body signaled stress or hurry. What did you notice first?",
+        "context_overrides": {"reflection_context": {"reflection_context": "Use a body sensation, posture shift, breath change, or tension cue as the entry point."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Mindfulness through body cues",
+          "client_reflection_goals": [
+            "Name one body cue",
+            "Notice it without judging it",
+            "Connect the cue to a real moment",
+            "Choose one pause and response choice to try when that cue returns"
+          ]
+        }
+      },
+      {
+        "variation_id": "busy_transition",
+        "label": "Busy Transition",
+        "weight": 1,
+        "prebrief_note": "This run focuses on a small mindful pause between activities.",
+        "tone": {"affect": "calm", "communication_style": "brief and practical"},
+        "opening_statement_override": "Choose one transition from today, like before a meeting, message, meal, or commute. Where could a ten-second pause fit?",
+        "context_overrides": {"reflection_context": {"reflection_context": "Use transitions as practice moments because they already happen without needing a new routine."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Mindfulness in transitions",
+          "client_reflection_goals": [
+            "Identify one daily transition",
+            "Notice what usually pulls attention away",
+            "Pick one realistic pause cue",
+            "Name how to return attention gently before choosing a response"
+          ]
+        }
+      },
+      {
+        "variation_id": "judgment_reset",
+        "label": "Judgment Reset",
+        "weight": 1,
+        "prebrief_note": "This run focuses on noticing judgment without turning it into another task to perform perfectly.",
+        "tone": {"affect": "reassuring", "communication_style": "warm and normalizing"},
+        "opening_statement_override": "Think of a moment when you judged yourself for being distracted, stressed, or behind. What did you notice, and how could you meet it with curiosity?",
+        "context_overrides": {"reflection_context": {"reflection_context": "Self-judgment can become the practice material instead of a reason the practice failed."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Nonjudgmental mindfulness",
+          "client_reflection_goals": [
+            "Name one judgment or harsh reaction",
+            "Separate noticing from fixing",
+            "Connect curiosity to a real moment",
+            "Choose one kind return phrase and one small response choice"
+          ]
+        }
+      }
+    ]
+  }
+}

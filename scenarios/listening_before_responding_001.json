@@ -1,0 +1,83 @@
+{
+  "scenario_id": "listening_before_responding_001",
+  "title": "Listening Before Responding",
+  "specialty": "Relationship Wellbeing",
+  "setting": "Reflective relationship practice",
+  "difficulty": "Beginner",
+  "coach_profile": {
+    "name": "Reflection Coach",
+    "age": "",
+    "gender": "",
+    "occupation": "Reflective coaching guide"
+  },
+  "coaching_concept": "Listening before responding",
+  "opening_statement": "Think of one conversation where you want to respond with more care. What usually pulls you toward reacting before you fully understand?",
+  "dialogue_instructions": [
+    "Guide the client to practice listening as a relationship skill.",
+    "Ask one focused question at a time.",
+    "Invite the client to name a real conversation, the interpretation or assumption that pulls them into reacting, a listening cue, and a response they can try.",
+    "Help the client check whether their first interpretation is the full picture before choosing a response.",
+    "Keep the session educational and reflective.",
+    "Do not provide therapy, clinical labels, prescriptive advice, or crisis counseling."
+  ],
+  "concept_details": {
+    "concept_summary": "Listening before responding means slowing down enough to understand the other person's meaning before defending, fixing, or adding your own point.",
+    "practice_prompt": "Help the client choose a cue, notice the reaction or assumption, reflect back what they heard, and ask one clarifying question before responding.",
+    "common_barriers": [
+      "Preparing a reply while the other person is still speaking",
+      "Feeling defensive or rushed",
+      "Trying to fix the problem too quickly"
+    ],
+    "relationship_skill": "Reflective listening supports respect, emotional regulation, and clearer connection."
+  },
+  "prior_experience_notes": [],
+  "current_practices": [],
+  "avoidances": [],
+  "support_context": [],
+  "reflection_context": {
+    "life_context": "Everyday family, work, school, or community conversations can become practice moments."
+  },
+  "coach_notes": {
+    "boundary": "Stay with listening skills and small relationship practices. Do not mediate the relationship or make claims about the other person's motives."
+  },
+  "target_concept": "Listening Before Responding",
+  "client_reflection_goals": [
+    "Explain listening before responding in their own words",
+    "Name one conversation where this skill would help",
+    "Identify one cue, feeling, or assumption that signals they are reacting too quickly",
+    "Choose one listening response to practice"
+  ],
+  "evaluation_id": "evaluation_listening_before_responding_001",
+  "response_rules": [
+    {
+      "keywords": ["defensive", "interrupt", "react", "argue"],
+      "response": "That is a useful cue. Before responding, you might pause, reflect what you heard, and ask whether you understood correctly."
+    },
+    {
+      "keywords": ["what do I say", "how should I respond", "what should I say"],
+      "response": "Try a simple listening response first: \"What I hear you saying is... did I get that right?\" Then choose your next sentence."
+    }
+  ],
+  "fallback_response": "Let's make this concrete. What is one real conversation where pausing to listen first could change the tone?",
+  "content_review": {
+    "review_status": "approved",
+    "blocking_issues": [],
+    "warnings": [],
+    "evidence_ledger": [],
+    "bias_review": {
+      "summary": "Approved coaching scenario for reflective relationship skill practice."
+    },
+    "content_attestation": {
+      "reviewer_name": "Content Review",
+      "attested": true,
+      "attested_at": "2026-05-08T00:00:00-04:00",
+      "attestation_statement": "This coaching scenario is approved for client-facing reflective practice."
+    },
+    "last_reviewed_at": "2026-05-08T00:00:00-04:00"
+  },
+  "replay_variation": {
+    "enabled": false,
+    "selection_mode": "deterministic_by_session",
+    "variants": []
+  }
+}

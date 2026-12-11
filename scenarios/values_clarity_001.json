@@ -1,0 +1,96 @@
+{
+  "scenario_id": "values_clarity_001",
+  "title": "Values Clarity",
+  "specialty": "Core Wellbeing",
+  "setting": "Reflective journal session",
+  "difficulty": "Intermediate",
+  "coach_profile": {"name": "Reflection Coach", "age": "", "gender": "", "occupation": "Reflective coaching guide"},
+  "coaching_concept": "Values clarity",
+  "opening_statement": "Choose one decision or commitment on your mind. What value do you want your next step to honor?",
+  "dialogue_instructions": ["Guide the client to distinguish values from goals.", "Ask one focused question at a time.", "Help the client name the decision, the thought or pressure around it, the value they want to honor, and one small action.", "Connect reflection to a small next action.", "Do not provide therapy, clinical labels, prescriptive advice, or crisis counseling."],
+  "concept_details": {"concept_summary": "Values are chosen qualities of action, while goals are outcomes or milestones.", "practice_prompt": "Help the client name the decision, separate the outcome from the chosen value, notice the tradeoff, and choose one behavior that expresses the value.", "common_barriers": ["Confusing values with achievements", "Choosing values to please others", "Picking too many values at once"]},
+  "prior_experience_notes": [],
+  "current_practices": [],
+  "avoidances": [],
+  "support_context": [],
+  "reflection_context": {},
+  "coach_notes": {},
+  "target_concept": "Values Clarity",
+  "client_reflection_goals": ["Name the current decision and the thought or pressure around it", "Distinguish a value from a goal", "Connect one personal value to the tradeoff", "Choose one values-aligned action"],
+  "evaluation_id": "evaluation_values_clarity_001",
+  "response_rules": [],
+  "fallback_response": "What quality do you want to bring into that situation, even if the outcome is uncertain?",
+  "content_review": {"review_status": "approved", "blocking_issues": [], "warnings": [], "evidence_ledger": [], "bias_review": {"summary": "Approved coaching scenario for reflective practice."}, "content_attestation": {"reviewer_name": "Content Review", "attested": true, "attested_at": "2026-05-07T00:00:00-04:00", "attestation_statement": "This coaching scenario is approved for client-facing reflective practice."}, "last_reviewed_at": "2026-05-07T00:00:00-04:00"},
+  "replay_variation": {
+    "enabled": true,
+    "selection_mode": "deterministic_by_session",
+    "variants": [
+      {
+        "variation_id": "decision_pressure",
+        "label": "Decision Pressure",
+        "weight": 1,
+        "prebrief_note": "This run focuses on using one value to reduce pressure around a decision.",
+        "tone": {"affect": "steady", "communication_style": "clarifying and practical"},
+        "opening_statement_override": "Bring to mind one decision that feels pressured. What value do you want your next step to honor, even if the outcome is uncertain?",
+        "context_overrides": {"reflection_context": {"reflection_context": "The goal is not certainty. The goal is a next step that expresses a chosen value."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Values clarity under pressure",
+          "client_reflection_goals": [
+            "Name the pressured decision and the thought making it heavier",
+            "Distinguish the desired outcome from the chosen value",
+            "Connect one behavior to that value",
+            "Choose one values-aligned tiny next step"
+          ]
+        }
+      },
+      {
+        "variation_id": "people_pleasing",
+        "label": "People-Pleasing Check",
+        "weight": 1,
+        "prebrief_note": "This run focuses on separating your value from what would please other people.",
+        "tone": {"affect": "supportive", "communication_style": "warm and gently challenging"},
+        "opening_statement_override": "Think of a commitment where other people's expectations feel loud. What value still feels personally chosen by you?",
+        "context_overrides": {"reflection_context": {"reflection_context": "Use the session to separate approval-seeking from a value the client wants to practice."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Personally chosen values",
+          "client_reflection_goals": [
+            "Name the external expectation or assumption",
+            "Name one value that feels personally chosen",
+            "Connect the value to a current commitment",
+            "Choose one boundary or tiny action that expresses it"
+          ]
+        }
+      },
+      {
+        "variation_id": "too_many_values",
+        "label": "One-Value Focus",
+        "weight": 1,
+        "prebrief_note": "This run focuses on choosing one value instead of trying to honor everything at once.",
+        "tone": {"affect": "calm", "communication_style": "simple and focused"},
+        "opening_statement_override": "If several values are competing right now, which one would be most helpful to practice in the next small step?",
+        "context_overrides": {"reflection_context": {"reflection_context": "Narrow the reflection from many possible values to one value that can guide the next behavior."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Single-value focus",
+          "client_reflection_goals": [
+            "Name the competing values",
+            "Choose one priority value for now",
+            "Explain why that value matters in the tradeoff",
+            "Translate it into one tiny action"
+          ]
+        }
+      }
+    ]
+  }
+}

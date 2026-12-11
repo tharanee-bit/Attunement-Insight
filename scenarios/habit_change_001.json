@@ -1,0 +1,96 @@
+{
+  "scenario_id": "habit_change_001",
+  "title": "Tiny Habit Change",
+  "specialty": "Core Wellbeing",
+  "setting": "Reflective journal session",
+  "difficulty": "Beginner",
+  "coach_profile": {"name": "Reflection Coach", "age": "", "gender": "", "occupation": "Reflective coaching guide"},
+  "coaching_concept": "Habit change",
+  "opening_statement": "Choose one habit you want to make easier. What is the smallest version of that habit you could realistically repeat?",
+  "dialogue_instructions": ["Guide the client toward a tiny, repeatable behavior.", "Ask one focused question at a time.", "Connect the habit to a cue, likely feeling or friction point, and simple reward.", "Use a balanced look at barriers: obstacles are information, not proof the client failed.", "Frame the next attempt as a small experiment rather than a test of character.", "Do not provide therapy, clinical labels, prescriptive advice, or crisis counseling."],
+  "concept_details": {"concept_summary": "Tiny habits reduce friction by pairing a small behavior with a reliable cue and a simple reward.", "practice_prompt": "Help the client define the situation or cue, the thought or feeling that gets in the way, the tiny action, the reward, and one next experiment.", "common_barriers": ["Starting too big", "No clear cue", "Relying only on motivation"]},
+  "prior_experience_notes": [],
+  "current_practices": [],
+  "avoidances": [],
+  "support_context": [],
+  "reflection_context": {},
+  "coach_notes": {},
+  "target_concept": "Tiny Habit Change",
+  "client_reflection_goals": ["Name a habit goal and the situation where it matters", "Shrink the habit to a tiny action", "Connect it to a cue and likely barrier", "Choose one tiny next experiment"],
+  "evaluation_id": "evaluation_habit_change_001",
+  "response_rules": [],
+  "fallback_response": "What is the two-minute version of that habit, and when would it naturally fit?",
+  "content_review": {"review_status": "approved", "blocking_issues": [], "warnings": [], "evidence_ledger": [], "bias_review": {"summary": "Approved coaching scenario for reflective practice."}, "content_attestation": {"reviewer_name": "Content Review", "attested": true, "attested_at": "2026-05-07T00:00:00-04:00", "attestation_statement": "This coaching scenario is approved for client-facing reflective practice."}, "last_reviewed_at": "2026-05-07T00:00:00-04:00"},
+  "replay_variation": {
+    "enabled": true,
+    "selection_mode": "deterministic_by_session",
+    "variants": [
+      {
+        "variation_id": "two_minute_start",
+        "label": "Two-Minute Start",
+        "weight": 1,
+        "prebrief_note": "This run focuses on shrinking the habit until it feels easy to begin.",
+        "tone": {"affect": "encouraging", "communication_style": "practical and specific"},
+        "opening_statement_override": "Choose one habit you want to make easier. What is the two-minute version you could do even on a low-energy day?",
+        "context_overrides": {"reflection_context": {"reflection_context": "The useful move is making the behavior smaller, not making motivation bigger."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Tiny habit starting point",
+          "client_reflection_goals": [
+            "Name the larger habit goal",
+            "Shrink it to a two-minute action",
+            "Identify what makes starting hard",
+            "Choose one tiny next experiment"
+          ]
+        }
+      },
+      {
+        "variation_id": "cue_stack",
+        "label": "Cue Stack",
+        "weight": 1,
+        "prebrief_note": "This run focuses on attaching the tiny habit to something that already happens.",
+        "tone": {"affect": "focused", "communication_style": "clear and concrete"},
+        "opening_statement_override": "Think of a routine that already happens most days. What tiny behavior could fit immediately after it?",
+        "context_overrides": {"reflection_context": {"reflection_context": "Reliable cues reduce the need to remember or rely on willpower."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Habit cue design",
+          "client_reflection_goals": [
+            "Name an existing daily cue",
+            "Attach one tiny behavior to it",
+            "Identify one likely interruption or thought that gets in the way",
+            "Choose one tiny restart experiment if the cue is missed"
+          ]
+        }
+      },
+      {
+        "variation_id": "reward_loop",
+        "label": "Reward Loop",
+        "weight": 1,
+        "prebrief_note": "This run focuses on making the habit feel rewarding enough to repeat.",
+        "tone": {"affect": "upbeat", "communication_style": "simple and motivating"},
+        "opening_statement_override": "After a tiny habit, what small reward, acknowledgment, or satisfying finish would help your brain want to repeat it?",
+        "context_overrides": {"reflection_context": {"reflection_context": "A reward can be a simple moment of acknowledgment, not a treat or big celebration."}},
+        "distractor_concern": {},
+        "hidden_red_flag": {},
+        "hidden_context": {},
+        "response_rule_overrides": [],
+        "core_learning_override": {
+          "target_concept": "Habit reward loop",
+          "client_reflection_goals": [
+            "Name the tiny behavior",
+            "Choose a simple reward or acknowledgment",
+            "Connect the reward to repetition",
+            "Plan one realistic next experiment"
+          ]
+        }
+      }
+    ]
+  }
+}

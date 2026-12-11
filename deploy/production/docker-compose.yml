@@ -1,0 +1,110 @@
+name: attunement-insight
+
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: deploy/production/Dockerfile.backend
+    image: attunement-insight-backend:production
+    restart: unless-stopped
+    environment:
+      ATTUNEMENT_INSIGHT_ENV: production
+      LOGIN_USERNAME: ${LOGIN_USERNAME:-}
+      DEMO_LOGIN_USERNAME: ${DEMO_LOGIN_USERNAME:-}
+      AUTH_COOKIE_DOMAIN: ""
+      REALTIME_MAX_OUTPUT_TOKENS: "1024"
+      # Replace with your client and admin domains via env or compose.env.
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://app.example.com}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://app.example.com,https://admin.example.com}
+      ALLOWED_ORIGIN_REGEX: ""
+      ATTUNEMENT_INSIGHT_DATA_DIR: /data
+      PYTHONPATH: /app
+      TMPDIR: /tmp/attunement-insight
+    secrets:
+      - openai_api_key
+      - source: login_password
+        target: login_password
+    volumes:
+      - type: bind
+        source: /opt/attunement-insight/data
+        target: /data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    expose:
+      - "8000"
+    networks:
+      - private
+    mem_limit: 768m
+    cpus: "1.00"
+    pids_limit: 256
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 30s
+      timeout: 6s
+      retries: 5
+      start_period: 20s
+
+  nginx:
+    build:
+      context: ../..
+      dockerfile: deploy/production/Dockerfile.nginx
+    image: attunement-insight-nginx:production
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    expose:
+      - "80"
+    volumes:
+      - type: bind
+        source: ./nginx/app.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+      - type: bind
+        source: /opt/attunement-insight/nginx-auth
+        target: /etc/nginx/auth
+        read_only: true
+      - type: bind
+        source: /opt/attunement-insight/nginx-realip
+        target: /etc/nginx/realip
+        read_only: true
+    tmpfs:
+      - /var/cache/nginx:rw,noexec,nosuid,size=64m
+      - /var/run:rw,noexec,nosuid,size=16m
+      - /tmp:rw,noexec,nosuid,size=16m
+    networks:
+      - edge_proxy
+      - private
+    mem_limit: 128m
+    cpus: "0.50"
+    pids_limit: 128
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - NET_BIND_SERVICE
+      - SETGID
+      - SETUID
+
+networks:
+  edge_proxy:
+    external: true
+  private:
+
+secrets:
+  openai_api_key:
+    file: /opt/attunement-insight/secrets/openai_api_key
+  login_password:
+    file: ${LOGIN_PASSWORD_FILE:-/opt/attunement-insight/secrets/demo_login_password}

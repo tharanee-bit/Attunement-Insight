@@ -1,0 +1,51 @@
+{
+  "evaluation_id": "evaluation_repair_after_conflict_001",
+  "title": "Repair After Conflict Evaluation",
+  "description": "Concept-understanding evaluation for reflective relationship repair practice.",
+  "specialty": "Relationship Wellbeing",
+  "max_points": 10,
+  "sections": [
+    {
+      "section_id": "concept_understanding",
+      "title": "Concept Understanding",
+      "max_points": 4,
+      "items": [
+        {
+          "item_id": "defines_repair",
+          "title": "Explains repair after conflict in their own words",
+          "max_points": 2,
+          "minimum_matches": 1,
+          "scoring_keywords": ["repair", "reconnect", "trust", "respect", "understand", "accountability"]
+        },
+        {
+          "item_id": "names_relationship_value",
+          "title": "Names a relationship value to practice",
+          "max_points": 2,
+          "minimum_matches": 1,
+          "scoring_keywords": ["respect", "honesty", "kindness", "connection", "fairness", "patience", "care"]
+        }
+      ]
+    },
+    {
+      "section_id": "reflection_quality",
+      "title": "Reflection Quality",
+      "max_points": 6,
+      "items": [
+        {
+          "item_id": "repair_accountability",
+          "title": "Names their part without over-blaming themselves",
+          "max_points": 3,
+          "minimum_matches": 1,
+          "scoring_keywords": ["my part", "I did", "I said", "own", "accountable", "responsible", "without blaming", "assumption", "story"]
+        },
+        {
+          "item_id": "repair_next_step",
+          "title": "Chooses one respectful tiny repair step",
+          "max_points": 3,
+          "minimum_matches": 1,
+          "scoring_keywords": ["apologize", "ask", "listen", "next step", "conversation", "boundary", "try"]
+        }
+      ]
+    }
+  ]
+}

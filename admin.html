@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>A.ttunement I.nsight Coaching Admin</title>
+    <link rel="stylesheet" href="./styles.css?v=dark-admin-contrast-20260509" />
+  </head>
+  <body class="concept-a-page admin-page">
+    <section class="auth-shell" id="authGate">
+      <div class="auth-shell-layout">
+        <aside class="auth-showcase">
+          <div class="auth-showcase-kicker">Administrator Experience</div>
+          <h2 class="auth-showcase-title">Create reflective coaching scenarios with editorial control.</h2>
+          <p class="auth-showcase-copy">
+            A.ttunement I.nsight gives teams a structured workspace for authoring coaching scenarios, refining
+            reflection goals, reviewing content quality, and preparing sessions for client use.
+          </p>
+          <div class="auth-showcase-grid">
+            <div class="auth-showcase-card">
+              <div class="label">Scenario Authoring</div>
+              <p>Capture the coaching concept, client reflection goal, coach tone, and success criteria.</p>
+            </div>
+            <div class="auth-showcase-card">
+              <div class="label">Content Review</div>
+              <p>Manage supporting materials, source notes, review status, and client-facing approval.</p>
+            </div>
+          </div>
+        </aside>
+        <div class="auth-shell-stage">
+          <div class="auth-card">
+            <div class="brand-banner brand-banner-auth">
+              <div class="brand-badge">Reflective Coaching Suite</div>
+              <div class="brand-wordmark">A.ttunement I.nsight</div>
+              <div class="brand-support">Build coaching scenarios and evaluations from one review workspace.</div>
+            </div>
+            <div class="auth-kicker">Secure Sign In</div>
+            <h1 class="auth-title">Administrator Portal</h1>
+            <p class="auth-copy">
+              Sign in to manage scenario authoring, review, and publication workflows.
+            </p>
+            <form id="authLoginForm" class="auth-form">
+              <label class="label" for="authUsernameInput">Username</label>
+              <input class="field-input" id="authUsernameInput" type="text" autocomplete="username" required />
+              <label class="label" for="authPasswordInput">Password</label>
+              <input class="field-input" id="authPasswordInput" type="password" autocomplete="current-password" required />
+              <button class="primary-button" type="submit">Sign In</button>
+            </form>
+            <div class="auth-status" id="authStatus" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="card admin-card admin-shell is-hidden" id="appShell">
+      <section class="admin-shell-hero">
+        <div class="page-header admin-page-header">
+          <div class="page-header-copy">
+            <div class="brand-banner brand-banner-shell">
+              <div class="brand-badge">Builder Workspace</div>
+              <div class="brand-wordmark">A.ttunement I.nsight</div>
+              <div class="brand-support">Create and refine coaching scenario bundles with clear structure.</div>
+            </div>
+            <div class="admin-subtitle">Create and edit each scenario as one combined scenario-and-evaluation bundle.</div>
+          </div>
+          <div class="page-header-actions">
+            <div class="admin-scenario-picker" id="scenarioPickerContainer">
+              <button
+                class="secondary-button admin-scenario-picker-toggle"
+                id="scenarioPickerButton"
+                type="button"
+                aria-expanded="false"
+                aria-controls="scenarioPickerPanel"
+              >
+                Scenarios &amp; Evaluations
+              </button>
+              <div class="admin-scenario-picker-panel is-hidden" id="scenarioPickerPanel" aria-hidden="true">
+                <div class="admin-scenario-picker-header">
+                  <div>
+                    <div class="label">Scenarios &amp; Evaluations</div>
+                    <div class="admin-inline-help">Open an existing bundle or start a new scenario.</div>
+                  </div>
+                  <button class="secondary-button" id="createNewBundleButton" type="button">Create New</button>
+                </div>
+                <div class="admin-list" id="scenarioList"></div>
+              </div>
+            </div>
+            <a class="secondary-button page-link-button" id="openClientViewLink" href="./index.html">Open Client View</a>
+            <button class="secondary-button" id="logoutButton" type="button">Logout</button>
+          </div>
+        </div>
+        <div class="admin-shell-hero-grid">
+          <article class="admin-shell-note-card">
+            <div class="label">Scenario Lifecycle</div>
+            <p>Move from structured intake to an editable coaching bundle that can be reviewed, refined, and published.</p>
+          </article>
+          <article class="admin-shell-note-card">
+            <div class="label">Content Review</div>
+            <p>Evaluate source notes, manage review status, and approve client-facing release in one place.</p>
+          </article>
+          <article class="admin-shell-note-card">
+            <div class="label">Publishing Confidence</div>
+            <p>Keep scenario details, evaluation design, and release readiness aligned throughout the editorial workflow.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="admin-layout">
+        <main class="admin-main">
+          <section class="admin-view admin-intake-view" id="intakeView">
+            <div class="admin-intake-stage">
+              <div class="admin-intake-main">
+                <div class="admin-wizard-hero">
+                  <div class="admin-view-kicker">Step 1 of 2</div>
+                  <h2 class="admin-view-title">Create New Scenario</h2>
+                  <p class="admin-view-subtitle">
+                    Start with a focused coaching brief. We’ll turn your structured intake into an editable scenario and evaluation draft.
+                  </p>
+                </div>
+
+                <aside class="admin-intake-rail">
+                  <div class="admin-rail-card">
+                    <div class="label">Workflow Status</div>
+                    <div class="admin-inline-help admin-view-status" id="intakeStatus">
+                      Fill out the intake form, then generate an editable scenario-and-evaluation draft.
+                    </div>
+                  </div>
+                  <div class="admin-rail-card">
+                    <div class="label">Authoring Overview</div>
+                    <ul class="admin-rail-list">
+                      <li>Upload source materials and define the teaching brief</li>
+                      <li>Generate an editable draft with configurable reflection variants</li>
+                      <li>Review bundle quality, evaluation criteria, and client-facing readiness</li>
+                    </ul>
+                  </div>
+                </aside>
+
+                <form id="intakeForm" class="admin-intake-form" novalidate>
+                  <fieldset class="admin-intake-fieldset" id="intakeFieldset">
+                    <section class="admin-panel admin-intake-panel">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Supporting Materials</div>
+                          <h3 class="section-title admin-panel-title">Upload Source Files</h3>
+                        </div>
+                        <div class="admin-inline-help">
+                          Add notes, references, outlines, screenshots, or media to inform the draft. These uploads stay draft-only and are not saved with the scenario bundle.
+                        </div>
+                      </div>
+                      <div class="admin-supporting-materials-panel">
+                        <input id="supportingMaterialsInput" type="file" multiple class="is-hidden" />
+                        <div
+                          class="admin-supporting-dropzone"
+                          id="supportingMaterialsDropzone"
+                          role="button"
+                          tabindex="0"
+                          aria-controls="supportingMaterialsInput"
+                        >
+                          <div class="admin-supporting-dropzone-title">Upload files or drag them here</div>
+                          <div class="admin-inline-help">
+                            Up to 10 files, 20 MB each, 50 MB total. Draft-only support for text, PDF, DOCX, PPTX, XLSX/XLSM, images, and speech-bearing audio/video.
+                          </div>
+                        </div>
+                        <div class="admin-supporting-actions">
+                          <button class="secondary-button" id="addSupportingMaterialsButton" type="button">Choose Files</button>
+                          <button class="secondary-button" id="clearSupportingMaterialsButton" type="button">Clear All</button>
+                        </div>
+                        <div class="admin-supporting-list" id="supportingMaterialsList" aria-live="polite"></div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-intake-panel">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Scenario Core</div>
+                          <h3 class="section-title admin-panel-title">Coaching Brief</h3>
+                        </div>
+                      </div>
+                      <div class="admin-grid admin-grid-two">
+                        <div class="admin-grid-span-two">
+                          <label class="label" for="scenarioDescriptionInput">Describe the coaching scenario that you would like to create</label>
+                          <textarea class="field-textarea admin-intake-textarea" id="scenarioDescriptionInput" rows="5" required placeholder="Describe the wellbeing concept, client reflection goal, coach approach, and any must-have details."></textarea>
+                        </div>
+                        <div class="admin-grid-span-two">
+                          <label class="label" for="learningObjectivesInput">Client Learning Objectives</label>
+                          <textarea class="field-textarea admin-intake-textarea" id="learningObjectivesInput" rows="5" required placeholder="One objective per line"></textarea>
+                        </div>
+                        <div>
+                          <label class="label" for="specialtyContextInput">Coaching Theme / Audience</label>
+                          <input class="field-input" id="specialtyContextInput" type="text" placeholder="Core wellbeing, leadership, resilience, habit change, etc." />
+                        </div>
+                        <div>
+                          <label class="label" for="actualDiagnosisInput">Target Concept</label>
+                          <input class="field-input" id="actualDiagnosisInput" type="text" placeholder="Mindfulness, values clarity, positive affirmations, etc." />
+                        </div>
+                        <div class="admin-grid-span-two">
+                          <label class="label" for="differentialDiagnosesInput">Alternate Framings</label>
+                          <textarea class="field-textarea" id="differentialDiagnosesInput" rows="3" placeholder="Other ways to frame the same concept or reflective goal"></textarea>
+                          <div class="admin-intake-subsection">
+                            <label class="checkbox-row" for="generateScenarioVariantsInput">
+                              <input id="generateScenarioVariantsInput" type="checkbox" />
+                              <span>Generate reflection variants</span>
+                            </label>
+                            <div class="admin-inline-help">
+                              Variants should be alternate versions of the same core scenario, with the same concept and client learning goals.
+                            </div>
+                            <div class="admin-intake-variant-count is-hidden" id="scenarioVariantCountField" aria-hidden="true">
+                              <label class="label" for="scenarioVariantCountInput">Number of variants</label>
+                              <input class="field-input" id="scenarioVariantCountInput" type="number" min="1" step="1" inputmode="numeric" disabled />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-intake-panel">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Coaching Details</div>
+                          <h3 class="section-title admin-panel-title">Practices and Context</h3>
+                        </div>
+                      </div>
+                      <div class="admin-grid admin-grid-two">
+                        <div>
+                          <label class="label" for="practicePromptsInput">Reflection Prompts / Practices</label>
+                          <textarea class="field-textarea" id="practicePromptsInput" rows="4" placeholder="Key prompts, exercises, or practice steps the coach can guide"></textarea>
+                        </div>
+                        <div>
+                          <label class="label" for="labSupportingTestsInput">Source Notes / Concept References</label>
+                          <textarea class="field-textarea" id="labSupportingTestsInput" rows="4" placeholder="Relevant notes, source summaries, examples, or definitions"></textarea>
+                        </div>
+                        <div>
+                          <label class="label" for="clientRoleInput">Who Is Being Coached</label>
+                          <input class="field-input" id="clientRoleInput" type="text" placeholder="Client, student, professional, caregiver, etc." />
+                        </div>
+                        <div>
+                          <label class="label" for="clientContextInput">Client Context</label>
+                          <input class="field-input" id="clientContextInput" type="text" placeholder="Life stage, role, stressor, or reflection context" />
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-intake-panel">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Session Guidance</div>
+                          <h3 class="section-title admin-panel-title">Communication and Boundaries</h3>
+                        </div>
+                      </div>
+                      <div class="admin-grid admin-grid-two">
+                        <div>
+                          <label class="label" for="primarySessionGoalInput">Primary Goal of the Coaching Session</label>
+                          <textarea class="field-textarea" id="primarySessionGoalInput" rows="3" placeholder="What should the client understand or practice by the end?"></textarea>
+                        </div>
+                        <div>
+                          <label class="label" for="clientReflectionConcernInput">Primary Client Reflection Concern</label>
+                          <textarea class="field-textarea" id="clientReflectionConcernInput" rows="3" placeholder="What matters most to the client in this scenario?"></textarea>
+                        </div>
+                        <div>
+                          <label class="label" for="knowledgeBoundariesInput">Coaching Boundaries</label>
+                          <textarea class="field-textarea" id="knowledgeBoundariesInput" rows="3" placeholder="What should the coach avoid claiming, prescribing, or advising beyond reflective coaching?"></textarea>
+                        </div>
+                        <div>
+                          <label class="label" for="additionalKnowledgeDetailsInput">Additional Knowledge Details</label>
+                          <textarea class="field-textarea" id="additionalKnowledgeDetailsInput" rows="3" placeholder="Any nuance about the concept, practice, or client understanding"></textarea>
+                        </div>
+                        <div>
+                          <label class="label" for="audibleSymptomsInput">Voice Cues</label>
+                          <textarea class="field-textarea" id="audibleSymptomsInput" rows="3" placeholder="Pace, warmth, hesitation, energy level, or other voice cues"></textarea>
+                        </div>
+                        <div>
+                          <label class="label" for="emotionalStatesInput">Emotional States</label>
+                          <textarea class="field-textarea" id="emotionalStatesInput" rows="3" placeholder="One emotional state per line or describe the baseline affect"></textarea>
+                        </div>
+                        <div class="admin-grid-span-two">
+                          <label class="label" for="additionalEmotionalDetailsInput">Additional Emotional Details</label>
+                          <textarea class="field-textarea" id="additionalEmotionalDetailsInput" rows="3" placeholder="How those emotions should show up during the session"></textarea>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-intake-panel">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Interaction Style</div>
+                          <h3 class="section-title admin-panel-title">Coach Questions and Reflection Signals</h3>
+                        </div>
+                      </div>
+                      <div class="admin-grid admin-grid-two">
+                        <div>
+                          <label class="label" for="asksQuestionsInput">Whether the Coach Proactively Asks Questions</label>
+                          <textarea class="field-textarea" id="asksQuestionsInput" rows="3" placeholder="Describe how often and under what conditions the coach asks questions"></textarea>
+                        </div>
+                        <div>
+                          <label class="label" for="questionsForCoachInput">Questions for the Coach to Ask</label>
+                          <textarea class="field-textarea" id="questionsForCoachInput" rows="4" placeholder="Questions the coach should ask to deepen reflection"></textarea>
+                        </div>
+                        <div class="admin-grid-span-two">
+                          <label class="label" for="idealAnswersInput">Ideal Client Reflection Signals</label>
+                          <textarea class="field-textarea" id="idealAnswersInput" rows="4" placeholder="Specific reflections, phrasing, or concept-understanding signals to listen for"></textarea>
+                        </div>
+                      </div>
+                    </section>
+                  </fieldset>
+
+                  <section class="admin-panel admin-intake-footer">
+                    <div class="admin-intake-footer-copy">
+                      <div class="label">Draft Generation</div>
+                      <div class="admin-inline-help">
+                        Generation creates an editable draft only. Nothing is saved until you confirm with Save Scenario &amp; Evaluation.
+                      </div>
+                    </div>
+                    <button class="primary-button admin-generate-button" id="generateScenarioButton" type="submit">Generate Scenario</button>
+                  </section>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="admin-view admin-editor-view is-hidden" id="editorView" aria-hidden="true">
+            <form id="adminForm" class="admin-form admin-editor-form" novalidate>
+              <div class="admin-editor-shell">
+                <section class="admin-editor-hero">
+                  <div class="admin-editor-hero-copy">
+                    <div class="admin-view-kicker">Step 2 of 2</div>
+                    <h2 class="admin-view-title admin-editor-title">Review Scenario Draft</h2>
+                    <p class="admin-view-subtitle">
+                      Review the generated scenario bundle, refine the coach-facing details, and confirm the evaluation before you save.
+                    </p>
+                  </div>
+                  <div class="toolbar admin-toolbar admin-editor-hero-actions">
+                    <button class="secondary-button" id="backToIntakeButton" type="button">Back to Intake</button>
+                    <button class="secondary-button" id="previewScenarioButton" type="button">Preview Scenario</button>
+                    <div class="admin-export-menu" id="contentReviewExportMenuContainer">
+                      <button
+                        class="secondary-button admin-export-menu-toggle"
+                        id="contentReviewExportMenuButton"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="contentReviewExportMenu"
+                        data-action="toggle-content-review-export-menu"
+                      >
+                        Download Content Review (.docx)
+                      </button>
+                      <div
+                        class="admin-export-menu-panel is-hidden"
+                        id="contentReviewExportMenu"
+                        role="menu"
+                        aria-hidden="true"
+                      >
+                        <button
+                          class="secondary-button admin-export-menu-item"
+                          type="button"
+                          role="menuitem"
+                          data-action="download-current-content-review"
+                        >
+                          Download Current Draft
+                        </button>
+                        <button
+                          class="secondary-button admin-export-menu-item"
+                          id="downloadSavedContentReviewButton"
+                          type="button"
+                          role="menuitem"
+                          data-action="download-saved-content-review"
+                        >
+                          Download Saved Version
+                        </button>
+                      </div>
+                    </div>
+                    <button class="primary-button" id="saveScenarioAndEvaluationButton" type="button">Save Scenario &amp; Evaluation</button>
+                  </div>
+                  <div class="admin-inline-help admin-editor-status" id="adminSaveStatus">Draft generated. Review and edit before saving.</div>
+                </section>
+
+                <section class="admin-editor-meta-band">
+                  <input id="evaluationIdLinkInput" type="hidden" />
+                  <div class="admin-editor-meta-editable">
+                    <label class="label" for="scenarioTitleInput">Scenario Title</label>
+                    <input class="field-input" id="scenarioTitleInput" type="text" required />
+                  </div>
+                  <div class="admin-editor-meta-editable">
+                    <label class="label" for="scenarioSpecialtyInput">Theme</label>
+                    <input class="field-input" id="scenarioSpecialtyInput" type="text" />
+                  </div>
+                  <div class="admin-editor-meta-item">
+                    <div class="label">Scenario ID</div>
+                    <div class="admin-editor-meta-value" id="editorMetaScenarioId">new_scenario</div>
+                  </div>
+                  <div class="admin-editor-meta-item">
+                    <div class="label">Setting</div>
+                    <div class="admin-editor-meta-value" id="editorMetaSetting">Not set</div>
+                  </div>
+                  <div class="admin-editor-meta-item">
+                    <div class="label">Difficulty</div>
+                    <div class="admin-editor-meta-value" id="editorMetaDifficulty">Not set</div>
+                  </div>
+                  <div class="admin-editor-meta-item">
+                    <div class="label">Linked Evaluation</div>
+                    <div class="admin-editor-meta-value" id="editorMetaEvaluation">evaluation_new_scenario</div>
+                  </div>
+                </section>
+
+                <div class="admin-editor-layout">
+                  <section class="admin-editor-inline-nav is-hidden" id="editorSidebarNavPanel" aria-hidden="true">
+                    <div class="admin-editor-inline-nav-header">
+                      <div class="label">Section Navigation</div>
+                    </div>
+                    <nav class="admin-editor-rail-nav" aria-label="Review scenario draft sections">
+                      <a class="admin-editor-rail-link" href="#editorSectionSources">Materials Considered</a>
+                      <a class="admin-editor-rail-link" href="#editorSectionIntegrity">Content Review</a>
+                      <a class="admin-editor-rail-link" href="#editorSectionBasics">Basic Scenario Information</a>
+                      <a class="admin-editor-rail-link" href="#editorSectionSpeaker">Coach / Session Setup</a>
+                      <a class="admin-editor-rail-link" href="#editorSectionHpi">Concept Details</a>
+                      <a class="admin-editor-rail-link" href="#editorSectionHistory">Client Context / Background</a>
+                      <a class="admin-editor-rail-link" href="#editorSectionExam">Practices / Prompts</a>
+                      <a class="admin-editor-rail-link" href="#editorSectionDialogue">Dialogue / Response Rules</a>
+                      <a class="admin-editor-rail-link" href="#editorSectionReplay">Replay Variations</a>
+                      <a class="admin-editor-rail-link" href="#editorSectionEvaluation">Evaluation Information</a>
+                      <a class="admin-editor-rail-link" href="#editorSectionSummary">Concept / Summary</a>
+                    </nav>
+                  </section>
+
+                  <div class="admin-editor-content">
+                    <section class="admin-panel admin-editor-section" id="editorSectionSources">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Draft Context</div>
+                          <h2 class="section-title admin-panel-title">Materials Considered</h2>
+                        </div>
+                        <div class="admin-inline-help">
+                          These summaries reflect the draft-only source files considered during the latest AI generation.
+                        </div>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-source-materials-summary" id="sourceMaterialsSummary"></div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-editor-section" id="editorSectionIntegrity">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Review Controls</div>
+                          <h2 class="section-title admin-panel-title">Integrity Review</h2>
+                        </div>
+                        <div class="admin-inline-help">
+                          Review source notes, boundaries, and approval before client-facing release.
+                        </div>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-grid admin-grid-four compact-grid">
+                          <div>
+                            <div class="label">Review Status</div>
+                            <div class="admin-editor-meta-value" id="integrityReviewStatus">draft</div>
+                          </div>
+                          <div>
+                            <div class="label">Last Reviewed</div>
+                            <div class="admin-editor-meta-value" id="integrityLastReviewed">Not reviewed yet</div>
+                          </div>
+                          <div class="admin-grid-span-two">
+                            <div class="label">Bias Summary</div>
+                            <div class="admin-inline-help" id="integrityBiasSummary">No integrity review data yet.</div>
+                          </div>
+                        </div>
+                        <div class="admin-release-readiness" id="integrityReleaseReadiness" aria-live="polite">
+                          Release readiness will update when the scenario is reviewed.
+                        </div>
+                        <div class="toolbar admin-toolbar admin-editor-hero-actions">
+                          <button class="secondary-button" id="generateEvidenceLinksButton" type="button">Generate Source Notes</button>
+                          <button class="secondary-button" id="runIntegrityReviewButton" type="button">Run Content Review</button>
+                          <button class="secondary-button" id="approveScenarioButton" type="button">Approve For Clients</button>
+                          <button class="secondary-button" id="revokeApprovalButton" type="button">Revoke Approval</button>
+                        </div>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-grid admin-grid-two">
+                          <div>
+                            <div class="label">Blocking Issues</div>
+                            <ul class="repeatable-list" id="integrityBlockingIssues">
+                              <li>No blocking issues detected.</li>
+                            </ul>
+                          </div>
+                          <div>
+                            <div class="label">Warnings</div>
+                            <ul class="repeatable-list" id="integrityWarnings">
+                              <li>No warnings detected.</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-section-heading">
+                          <div>
+                            <div class="label">Source Notes</div>
+                            <div class="admin-inline-help">Optional source links and review signals for this scenario draft. AI-generated notes arrive as suggestions and can be kept, edited, or removed.</div>
+                          </div>
+                          <button class="secondary-button" id="addManualEvidenceLinkButton" type="button">Add Manual Link</button>
+                        </div>
+                        <div class="admin-source-materials-summary" id="integrityEvidenceLedger"></div>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-section-heading">
+                          <div>
+                            <div class="label">Content Attestation</div>
+                            <div class="admin-inline-help">Approval requires reviewer name and explicit attestation. Saving preserves reviewer details and only clears approval when scenario or evaluation content changes.</div>
+                          </div>
+                        </div>
+                        <div class="admin-grid admin-grid-two">
+                          <div>
+                            <label class="label" for="integrityReviewerNameInput">Reviewer Name</label>
+                            <input class="field-input" id="integrityReviewerNameInput" type="text" />
+                          </div>
+                          <div>
+                            <label class="checkbox-row" for="integrityAttestationInput">
+                              <input id="integrityAttestationInput" type="checkbox" />
+                              <span>I attest that this draft is appropriate, balanced, non-therapeutic, and free of commercial bias.</span>
+                            </label>
+                          </div>
+                        </div>
+                        <div>
+                          <label class="label" for="integrityAttestationStatementInput">Attestation Statement</label>
+                          <textarea class="field-textarea" id="integrityAttestationStatementInput" rows="3"></textarea>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-editor-section" id="editorSectionBasics">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Scenario Overview</div>
+                          <h2 class="section-title admin-panel-title">Basic Scenario Information</h2>
+                        </div>
+                        <div class="admin-inline-help">Core identifiers and context for the scenario bundle.</div>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-grid admin-grid-three">
+                          <div>
+                            <label class="label" for="scenarioIdInput">Scenario ID</label>
+                            <input class="field-input" id="scenarioIdInput" type="text" required />
+                          </div>
+                          <div>
+                            <label class="label" for="scenarioSettingInput">Setting</label>
+                            <input class="field-input" id="scenarioSettingInput" type="text" />
+                          </div>
+                          <div>
+                            <label class="label" for="scenarioDifficultyInput">Difficulty</label>
+                            <input class="field-input" id="scenarioDifficultyInput" type="text" />
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-editor-section" id="editorSectionSpeaker">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Session Setup</div>
+                          <h2 class="section-title admin-panel-title">Coach / Session Setup</h2>
+                        </div>
+                        <div class="admin-inline-help">Clarify the coach persona and how the session opens.</div>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-editor-subcard-header">
+                          <div>
+                            <div class="label">Coach Information</div>
+                            <div class="admin-inline-help">Core details for the AI coach persona.</div>
+                          </div>
+                        </div>
+                        <div class="admin-grid admin-grid-four">
+                          <div>
+                            <label class="label" for="coachNameInput">Name</label>
+                            <input class="field-input" id="coachNameInput" type="text" required />
+                          </div>
+                          <div>
+                            <label class="label" for="coachAgeInput">Age</label>
+                            <input class="field-input" id="coachAgeInput" type="number" min="0" />
+                          </div>
+                          <div>
+                            <label class="label" for="coachGenderInput">Gender</label>
+                            <input class="field-input" id="coachGenderInput" type="text" />
+                          </div>
+                          <div>
+                            <label class="label" for="coachOccupationInput">Occupation</label>
+                            <input class="field-input" id="coachOccupationInput" type="text" />
+                          </div>
+                        </div>
+                        <div class="admin-coach-avatar-panel" id="coachAvatarPanel">
+                          <input class="is-hidden" id="coachAvatarUploadInput" type="file" accept="image/png,image/jpeg,image/webp" />
+                          <div class="admin-coach-avatar-header">
+                            <div>
+                              <div class="label">Coach Avatar</div>
+                              <div class="admin-inline-help">Generate from the scenario draft or upload an approved image.</div>
+                            </div>
+                            <div class="admin-coach-avatar-actions">
+                              <button class="secondary-button" id="generateCoachAvatarButton" type="button">Generate Avatar</button>
+                              <button class="secondary-button" id="uploadCoachAvatarButton" type="button">Upload</button>
+                              <button class="secondary-button is-hidden" id="removeCoachAvatarButton" type="button">Remove</button>
+                            </div>
+                          </div>
+                          <div class="admin-coach-avatar-body" id="coachAvatarPreview">
+                            <div class="admin-coach-avatar-empty">No coach avatar added yet.</div>
+                          </div>
+                          <div class="admin-inline-help admin-coach-avatar-status" id="coachAvatarStatus">
+                            PNG, JPEG, or WebP. Images are cropped square and compressed before saving.
+                          </div>
+                        </div>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-editor-subcard-header">
+                          <div>
+                            <div class="label">Session Framing</div>
+                            <div class="admin-inline-help">The first reflection prompt the client will receive.</div>
+                          </div>
+                        </div>
+                        <div class="admin-grid admin-grid-two">
+                          <div>
+                            <label class="label" for="coachingConceptInput">Coaching Concept</label>
+                            <textarea class="field-textarea" id="coachingConceptInput" rows="2" required></textarea>
+                          </div>
+                          <div>
+                            <label class="label" for="openingStatementInput">Opening Reflection Prompt</label>
+                            <textarea class="field-textarea" id="openingStatementInput" rows="2" required></textarea>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-editor-section" id="editorSectionHpi">
+                      <div class="admin-panel-header">
+                        <div>
+                          <div class="admin-panel-eyebrow">Concept Details</div>
+                          <h2 class="section-title admin-panel-title">Concept and Practice Details</h2>
+                          <div class="admin-inline-help">Use one line for a string value or multiple lines to save an array.</div>
+                        </div>
+                        <button class="secondary-button" id="addConceptDetailButton" type="button">Add Concept Detail</button>
+                      </div>
+                      <div id="conceptDetailsList" class="repeatable-list repeatable-list-spaced"></div>
+                    </section>
+
+                    <section class="admin-panel admin-editor-section" id="editorSectionHistory">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Background Context</div>
+                          <h2 class="section-title admin-panel-title">Client Context / Background</h2>
+                        </div>
+                        <div class="admin-inline-help">Group the supporting history into clear sub-sections for quick review.</div>
+                      </div>
+
+                      <div class="admin-editor-subcard">
+                        <div class="admin-repeatable-header">
+                          <div>
+                            <div class="label">Prior Reflection Context</div>
+                            <div class="admin-inline-help">Repeatable list.</div>
+                          </div>
+                          <button class="secondary-button" id="addPriorReflectionButton" type="button">Add Item</button>
+                        </div>
+                        <div id="priorReflectionList" class="repeatable-list"></div>
+                      </div>
+
+                      <div class="admin-editor-subcard">
+                        <div class="admin-repeatable-header">
+                          <div>
+                            <div class="label">Current Supports</div>
+                            <div class="admin-inline-help">Repeatable list.</div>
+                          </div>
+                          <button class="secondary-button" id="addMedicationButton" type="button">Add Support</button>
+                        </div>
+                        <div id="current_practicesList" class="repeatable-list"></div>
+                      </div>
+
+                      <div class="admin-editor-subcard">
+                        <div class="admin-repeatable-header">
+                          <div>
+                            <div class="label">Boundaries / Avoid</div>
+                            <div class="admin-inline-help">Repeatable list.</div>
+                          </div>
+                          <button class="secondary-button" id="addAllergyButton" type="button">Add Boundary</button>
+                        </div>
+                        <div id="avoidancesList" class="repeatable-list"></div>
+                      </div>
+
+                      <div class="admin-editor-subcard">
+                        <div class="admin-repeatable-header">
+                          <div>
+                            <div class="label">Relationship / Community Context</div>
+                            <div class="admin-inline-help">Repeatable list.</div>
+                          </div>
+                          <button class="secondary-button" id="addSupportContextButton" type="button">Add Item</button>
+                        </div>
+                        <div id="supportContextList" class="repeatable-list"></div>
+                      </div>
+
+                      <div class="admin-editor-subcard">
+                        <div class="admin-repeatable-header">
+                          <div>
+                            <div class="label">Daily-Life Context</div>
+                            <div class="admin-inline-help">Use multiple lines in value to save an array.</div>
+                          </div>
+                          <button class="secondary-button" id="addReflectionContextButton" type="button">Add Entry</button>
+                        </div>
+                        <div id="reflectionContextList" class="repeatable-list repeatable-list-spaced"></div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-editor-section" id="editorSectionExam">
+                      <div class="admin-panel-header">
+                        <div>
+                          <div class="admin-panel-eyebrow">Practice Design</div>
+                          <h2 class="section-title admin-panel-title">Practices / Prompts</h2>
+                          <div class="admin-inline-help">Use multiple lines in value to save an array.</div>
+                        </div>
+                        <button class="secondary-button" id="addPracticePromptButton" type="button">Add Entry</button>
+                      </div>
+                      <div id="practicePromptsList" class="repeatable-list repeatable-list-spaced"></div>
+                    </section>
+
+                    <section class="admin-panel admin-editor-section" id="editorSectionDialogue">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Session Controls</div>
+                          <h2 class="section-title admin-panel-title">Dialogue Instructions / Response Rules</h2>
+                        </div>
+                        <div class="admin-inline-help">Shape how the coach behaves and what they disclose during the session.</div>
+                      </div>
+
+                      <div class="admin-editor-subcard">
+                        <div class="admin-repeatable-header">
+                          <div>
+                            <div class="label">Dialogue Instructions</div>
+                            <div class="admin-inline-help">Add one instruction per row.</div>
+                          </div>
+                          <button class="secondary-button" id="addDialogueInstructionButton" type="button">Add Instruction</button>
+                        </div>
+                        <div id="dialogueInstructionsList" class="repeatable-list"></div>
+                      </div>
+
+                      <div class="admin-editor-subcard">
+                        <div class="admin-repeatable-header">
+                          <div>
+                            <div class="label">Response Rules</div>
+                            <div class="admin-inline-help">Add keywords and the coach response to use when those topics come up.</div>
+                          </div>
+                          <button class="secondary-button" id="addResponseRuleButton" type="button">Add Rule</button>
+                        </div>
+                        <div id="responseRulesList" class="repeatable-list repeatable-list-spaced"></div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-editor-section" id="editorSectionReplay">
+                      <div class="admin-panel-header">
+                        <div>
+                          <div class="admin-panel-eyebrow">Replay Design</div>
+                          <h2 class="section-title admin-panel-title">Replay Variations</h2>
+                          <div class="admin-inline-help">
+                            Add gentle replay differences that keep the same coaching scenario fresh without changing the core by default.
+                          </div>
+                        </div>
+                        <button class="secondary-button" id="addReplayVariationButton" type="button">Add Variation</button>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-grid admin-grid-two">
+                          <label class="checkbox-row" for="replayVariationEnabledInput">
+                            <input id="replayVariationEnabledInput" type="checkbox" />
+                            <span>Enable replay variations for this scenario</span>
+                          </label>
+                          <div class="admin-inline-help">
+                            Variations are selected once per client run and stay stable for that session.
+                          </div>
+                        </div>
+                      </div>
+                      <div id="replayVariationsList" class="repeatable-list repeatable-list-spaced"></div>
+                    </section>
+
+                    <section class="admin-panel admin-editor-section" id="editorSectionEvaluation">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Scoring Design</div>
+                          <h2 class="section-title admin-panel-title">Evaluation Information</h2>
+                        </div>
+                        <div class="admin-inline-help">These concept-understanding criteria stay attached to this scenario and save with it.</div>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-grid admin-grid-four">
+                          <div>
+                            <label class="label" for="evaluationIdInput">Evaluation ID</label>
+                            <input class="field-input" id="evaluationIdInput" type="text" required />
+                          </div>
+                          <div>
+                            <label class="label" for="evaluationTitleInput">Title</label>
+                            <input class="field-input" id="evaluationTitleInput" type="text" required />
+                          </div>
+                          <div>
+                            <label class="label" for="evaluationSpecialtyInput">Specialty</label>
+                            <input class="field-input" id="evaluationSpecialtyInput" type="text" />
+                          </div>
+                          <div>
+                            <label class="label" for="evaluationMaxPointsInput">Max Points</label>
+                            <input class="field-input" id="evaluationMaxPointsInput" type="number" min="0" required />
+                          </div>
+                        </div>
+                        <div>
+                          <label class="label" for="evaluationDescriptionInput">Description</label>
+                          <textarea class="field-textarea" id="evaluationDescriptionInput" rows="3"></textarea>
+                        </div>
+                        <div class="admin-repeatable-header nested-header">
+                          <div>
+                            <div class="label">Learning Objectives</div>
+                            <div class="admin-inline-help">Edit the client learning objectives that should drive evaluation design.</div>
+                          </div>
+                          <button class="secondary-button" id="addClientReflectionGoalButton" type="button">Add Objective</button>
+                        </div>
+                        <div id="clientReflectionGoalsList" class="repeatable-list"></div>
+                      </div>
+                      <div class="admin-editor-subcard admin-editor-evaluation-builder">
+                        <div id="evaluationSectionsList" class="repeatable-list repeatable-list-spaced"></div>
+                      </div>
+                    </section>
+
+                    <section class="admin-panel admin-editor-section" id="editorSectionSummary">
+                      <div class="admin-section-heading">
+                        <div>
+                          <div class="admin-panel-eyebrow">Teaching Summary</div>
+                          <h2 class="section-title admin-panel-title">Concept / Summary</h2>
+                        </div>
+                        <div class="admin-inline-help">Keep the coaching end-state and client-facing boundary logic aligned.</div>
+                      </div>
+                      <div class="admin-editor-subcard">
+                        <div class="admin-grid admin-grid-two">
+                          <div>
+                            <label class="label" for="targetConceptInput">Target Concept</label>
+                            <textarea class="field-textarea" id="targetConceptInput" rows="2"></textarea>
+                          </div>
+                          <div>
+                            <label class="label" for="fallbackResponseInput">Fallback Response</label>
+                            <textarea class="field-textarea" id="fallbackResponseInput" rows="2" required></textarea>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </section>
+        </main>
+
+      </div>
+    </div>
+
+    <script src="./runtime-config.js"></script>
+    <script type="module" src="./admin.js"></script>
+  </body>
+</html>

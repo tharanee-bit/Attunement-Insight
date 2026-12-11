@@ -1,0 +1,51 @@
+{
+  "evaluation_id": "evaluation_listening_before_responding_001",
+  "title": "Listening Before Responding Evaluation",
+  "description": "Concept-understanding evaluation for reflective relationship listening practice.",
+  "specialty": "Relationship Wellbeing",
+  "max_points": 10,
+  "sections": [
+    {
+      "section_id": "concept_understanding",
+      "title": "Concept Understanding",
+      "max_points": 4,
+      "items": [
+        {
+          "item_id": "defines_listening_first",
+          "title": "Explains listening before responding in their own words",
+          "max_points": 2,
+          "minimum_matches": 1,
+          "scoring_keywords": ["listen", "understand", "pause", "before I respond", "hear them"]
+        },
+        {
+          "item_id": "personalizes_concept",
+          "title": "Connects the skill to a real conversation",
+          "max_points": 2,
+          "minimum_matches": 1,
+          "scoring_keywords": ["conversation", "family", "friend", "coworker", "partner", "meeting", "today"]
+        }
+      ]
+    },
+    {
+      "section_id": "reflection_quality",
+      "title": "Reflection Quality",
+      "max_points": 6,
+      "items": [
+        {
+          "item_id": "listening_cue",
+          "title": "Names a cue, feeling, or assumption that they are reacting too quickly",
+          "max_points": 3,
+          "minimum_matches": 1,
+          "scoring_keywords": ["defensive", "interrupt", "tense", "rushed", "fix", "argue", "react", "assume"]
+        },
+        {
+          "item_id": "reflects_before_reply",
+          "title": "Chooses a listening response before adding their own point",
+          "max_points": 3,
+          "minimum_matches": 1,
+          "scoring_keywords": ["what I hear", "did I get", "ask", "clarify", "reflect", "repeat back", "before I say"]
+        }
+      ]
+    }
+  ]
+}
